@@ -1,0 +1,27 @@
+package rules
+import com.wqx.drools.model.Order
+import com.wqx.drools.model.User
+
+rule "Order Score Rule 1"
+    when
+        $order: Order(amount < 100)
+    then
+        $order.setScore(0);
+        System.out.println("规则1触发：订单金额 < 100，积分=0");
+end
+
+rule "Order Score Rule 2"
+    when
+        $order: Order(amount >= 100 && amount < 500)
+    then
+        $order.setScore(1000);
+        System.out.println("规则2触发：100 ≤ 订单金额 < 500，积分=100");
+end
+
+rule "Order Score Rule 3"
+    when
+        $order: Order(amount >= 500)
+    then
+        $order.setScore(500);
+        System.out.println("规则3触发：订单金额 ≥ 500，积分=500");
+end

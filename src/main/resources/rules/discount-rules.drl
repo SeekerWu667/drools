@@ -1,0 +1,31 @@
+package rules
+
+import com.wqx.drools.model.Order
+import com.wqx.drools.model.User
+
+rule "Small Order"
+    when
+        $order : Order(amount < 100)
+        $user : User()
+    then
+        $user.addPoints(10);
+        System.out.println("小订单赠送10积分");
+end
+
+rule "Medium Order"
+    when
+        $order : Order(amount >= 100 && amount < 500)
+        $user : User()
+    then
+        $user.addPoints(50);
+        System.out.println("中等订单赠送50积分");
+end
+
+rule "Large Order"
+    when
+        $order : Order(amount >= 500)
+        $user : User()
+    then
+        $user.addPoints(200);
+        System.out.println("大订单赠送200积分");
+end
